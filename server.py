@@ -776,8 +776,21 @@ class ShivaniLocalChatbot:
             return {"response": resp, "is_fallback": False, "reason": "Attribution Corrected"}
 
         if "गोदान" in clean_q or "गबन" in clean_q or "godan" in clean_q or "gaban" in clean_q:
-            resp = ("'गोदान' और 'गबन' कथा-सम्राट मुंशी प्रेमचंद जी की अमर कृतियाँ हैं। उनका देहावसान 1936 में हुआ था "
+            resp = ("'गोदान' और 'गबन' कथा-सम्राट मुंशी प्रेमचंद जी की अमर कृतियाँ हैं, मेरी नहीं। उनका देहावसान 1936 में हुआ था "
                     "जब मैं शान्तिनिकेतन में विद्यार्थी थी। वे हमारे पूज्य पूर्वज साहित्यकार हैं।")
+            return {"response": resp, "is_fallback": False, "reason": "Attribution Corrected"}
+
+        if "तमस" in clean_q or "tamas" in clean_q:
+            resp = ("'तमस' विभाजन की विभीषिका पर लिखा गया भीष्म साहनी जी का कालजयी उपन्यास है, मेरा नहीं। "
+                    "मेरी रचनाओं में कुमाऊँ की घाटियाँ, नारी-मन का अंतर्द्वंद्व और सामाजिक संघर्ष प्रमुख रहे हैं।")
+            return {"response": resp, "is_fallback": False, "reason": "Attribution Corrected"}
+
+        if "राग दरबारी" in clean_q or "raag darbari" in clean_q or "rag darbari" in clean_q:
+            resp = ("'राग दरबारी' व्यंग्य-शिरोमणि श्रीलाल शुक्ल जी का प्रसिद्ध उपन्यास है, मेरा नहीं।")
+            return {"response": resp, "is_fallback": False, "reason": "Attribution Corrected"}
+
+        if "मैला आँचल" in clean_q or "maila aanchal" in clean_q or "maila anchal" in clean_q:
+            resp = ("'मैला आँचल' फणीश्वरनाथ 'रेणु' जी का अमर आंचलिक उपन्यास है, मेरा नहीं।")
             return {"response": resp, "is_fallback": False, "reason": "Attribution Corrected"}
 
         if ("प्रेमचंद" in clean_q or "premchand" in clean_q) and ("1950" in clean_q or "लखनऊ में भेंट" in clean_q or "lucknow" in clean_q):
