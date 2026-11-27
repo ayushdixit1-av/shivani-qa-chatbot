@@ -816,6 +816,16 @@ class ShivaniLocalChatbot:
 
 engine = ShivaniLocalChatbot()
 
+INDEX_HTML_PATH = os.path.join(os.path.dirname(__file__), "index.html")
+def get_html_page():
+    if os.path.exists(INDEX_HTML_PATH):
+        try:
+            with open(INDEX_HTML_PATH, "r", encoding="utf-8") as f:
+                return f.read()
+        except Exception:
+            pass
+    return HTML_PAGE
+
 HTML_PAGE = """<!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -1199,20 +1209,30 @@ HTML_PAGE = """<!DOCTYPE html>
 """
 
 class RequestHandler(http.server.BaseHTTPRequestHandler):
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.end_headers()
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == "/" or parsed.path == "/index.html":
             self.send_response(200)
             self.send_header("Content-type", "text/html; charset=utf-8")
+            self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
-            self.wfile.write(HTML_PAGE.encode("utf-8"))
+            self.wfile.write(get_html_page().encode("utf-8"))
         elif parsed.path == "/api/health":
             self.send_response(200)
             self.send_header("Content-type", "application/json; charset=utf-8")
+            self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
             self.wfile.write(json.dumps({"status": "ok", "port": PORT, "indexed_questions": len(master_engine.question_index)}).encode("utf-8"))
         else:
             self.send_response(404)
+            self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
 
     def do_POST(self):
@@ -1226,14 +1246,18 @@ class RequestHandler(http.server.BaseHTTPRequestHandler):
                 result = engine.answer(question)
                 self.send_response(200)
                 self.send_header("Content-type", "application/json; charset=utf-8")
+                self.send_header("Access-Control-Allow-Origin", "*")
                 self.end_headers()
                 self.wfile.write(json.dumps(result, ensure_ascii=False).encode("utf-8"))
             except Exception as e:
                 self.send_response(500)
+                self.send_header("Content-type", "application/json; charset=utf-8")
+                self.send_header("Access-Control-Allow-Origin", "*")
                 self.end_headers()
                 self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
         else:
             self.send_response(404)
+            self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
 
 def run_server():

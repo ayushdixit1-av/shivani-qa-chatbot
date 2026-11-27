@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>दीद्दी — गौरा पन्त 'शिवानी' 1,000 प्रशिक्षित प्रश्नोत्तरी पटल</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Yatra+One&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #faf6ef;
+      --card-bg: #ffffff;
+      --sepia-dark: #2c1a0e;
+      --sepia-mid: #5e3b22;
+      --accent-maroon: #801818;
+      --accent-gold: #c68524;
+      --border-warm: #e5d7c7;
+      --bubble-user: #eadecd;
+      --bubble-bot: #ffffff;
+      --danger-bg: #ffebee;
+      --danger-border: #ef9a9a;
+      --danger-text: #c62828;
+      --shadow: 0 10px 30px rgba(44, 26, 14, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-cream);
+      color: var(--sepia-dark);
+      font-family: 'Mukta', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(135deg, #381d0f 0%, #5a3118 100%);
+      color: #fff;
+      padding: 1.1rem 2rem;
+      border-bottom: 4px solid var(--accent-gold);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-left { display: flex; align-items: center; gap: 1.2rem; }
+    .avatar-wrapper { position: relative; }
+    .avatar-circle {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-gold) 0%, #8a5711 100%);
+      border: 3px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Yatra One', cursive;
+      font-size: 1.8rem;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+    .status-dot {
+      width: 14px; height: 14px;
+      background: #4caf50;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      position: absolute;
+      bottom: 2px; right: 2px;
+    }
+    h1 {
+      font-family: 'Rozha One', serif;
+      font-size: 1.8rem;
+      font-weight: normal;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: #ecd7c2;
+    }
+    .badge-status {
+      background: rgba(255,255,255,0.14);
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .container {
+      max-width: 960px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      width: 100%;
+    }
+    .category-pills-bar {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      scrollbar-width: thin;
+    }
+    .cat-btn {
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      padding: 0.4rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--sepia-mid);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+    .cat-btn:hover {
+      background: var(--accent-gold);
+      color: #fff;
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+    .chat-container {
+      flex: 1;
+      min-height: 440px;
+      max-height: 540px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: #fbf8f2;
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .msg {
+      max-width: 84%;
+      padding: 0.95rem 1.25rem;
+      border-radius: 14px;
+      line-height: 1.65;
+      font-size: 1.05rem;
+      animation: fadeIn 0.25s ease forwards;
+      white-space: pre-wrap;
+      position: relative;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--bubble-user);
+      color: var(--sepia-dark);
+      border-bottom-right-radius: 3px;
+      border: 1px solid #d5c3af;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: var(--bubble-bot);
+      color: #261409;
+      border-bottom-left-radius: 3px;
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .msg-sender {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sepia-mid);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .voice-btn {
+      background: none;
+      border: none;
+      color: var(--accent-gold);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .voice-btn:hover { background: #f3ebd8; }
+    .fallback-notification {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+      padding: 0.35rem 0.65rem;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 6px;
+    }
+    .input-bar { display: flex; gap: 0.75rem; }
+    input[type="text"] {
+      flex: 1;
+      padding: 0.9rem 1.25rem;
+      border: 2px solid var(--border-warm);
+      border-radius: 30px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="text"]:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(198, 133, 36, 0.15);
+    }
+    button.send-btn {
+      background: linear-gradient(135deg, var(--accent-maroon) 0%, #560f0f 100%);
+      color: #fff;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 30px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    button.send-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(128, 24, 24, 0.35);
+    }
+    button.send-btn:active { transform: translateY(1px); }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--sepia-mid);
+      border-top: 1px solid var(--border-warm);
+      background: #f4ecdf;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <div class="avatar-wrapper">
+        <div class="avatar-circle">शि</div>
+        <div class="status-dot" title="सक्रिय (Online)"></div>
+      </div>
+      <div>
+        <h1>गौरा पन्त 'शिवानी'</h1>
+        <div class="subtitle">1,000 प्रश्नों पर प्रशिक्षित स्थानीय ज्ञान-कोष (Trained on 1000 Audience Questions)</div>
+      </div>
+    </div>
+    <div class="badge-status" id="serverBadge" style="cursor: pointer;" onclick="configureBackend()" title="Click to set Render Backend URL">
+      🌐 <span id="serverLabel">सर्वर: कनेक्टेड</span> ⚙️
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- Quick Categories -->
+    <div class="category-pills-bar">
+      <button class="cat-btn" onclick="sendQuick('आपकी पहली कहानी कब और कहाँ छपी थी?')">📝 पहली कहानी</button>
+      <button class="cat-btn" onclick="sendQuick('आपने अपना उपनाम शिवानी क्यों रखा?')">🕉️ उपनाम का रहस्य</button>
+      <button class="cat-btn" onclick="sendQuick('उपन्यास कृष्णकली और उसके पात्रों के बारे में बताइए')">🌸 कृष्णकली व शेखर</button>
+      <button class="cat-btn" onclick="sendQuick('लाटी कहानी और कैप्टन प्रभात के बारे में बताइए')">💔 लाटी की कहानी</button>
+      <button class="cat-btn" onclick="sendQuick('अपराधिनी पुस्तक और महिला कैदियों के बारे में बताइए')">⚖️ अपराधिनी व जेल</button>
+      <button class="cat-btn" onclick="sendQuick('आमादेर शान्तिनिकेतन और गुरुदेव के संस्मरण सुनाएं')">🍃 शान्तिनिकेतन 9 वर्ष</button>
+      <button class="cat-btn" onclick="sendQuick('पति के निधन के बाद आपने चार बच्चों को कैसे पाला?')">🕊️ स्वाभिमान व संघर्ष</button>
+      <button class="cat-btn" onclick="sendQuick('आलोचक आपके साहित्य को पॉपुलर फिक्शन कहते थे, आपकी क्या राय है?')">⚖️ आलोचक व साहित्य</button>
+    </div>
+
+    <!-- Chat Box -->
+    <div class="chat-container" id="chatBox">
+      <div class="msg msg-bot">
+        <div class="msg-sender">
+          <span>गौरा पन्त 'शिवानी' (दीद्दी)</span>
+          <button class="voice-btn" onclick="speakText(this)">सुनिए 🔊</button>
+        </div>
+        नमस्कार! मैं गौरा पन्त 'शिवानी' हूँ। यह पटल मेरे जीवन, कृतियों ('कृष्णकली', 'चौदह फेरे', 'लाटी', 'अपराधिनी', 'भैरवी'), समस्त पात्रों, शान्तिनिकेतन के दिनों, पारिवारिक संघर्षों एवं पाठकों द्वारा पूछे जाने वाले 1,000 से अधिक प्रश्नों पर प्रशिक्षित है। आप जो भी पूछना चाहें, बेझिझक पूछिए।
+      </div>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="input-bar">
+      <input type="text" id="userInput" placeholder="1,000 प्रश्नों के डेटासेट में से कुछ भी पूछिए (उदा. कृष्णकली, लाटी, संघर्ष, शान्तिनिकेतन...)" onkeydown="if(event.key==='Enter') sendQuestion();" autofocus>
+      <button class="send-btn" onclick="sendQuestion()">
+        पूछिए ➔
+      </button>
+    </div>
+
+  </div>
+
+  <footer>
+    गौरा पन्त 'शिवानी' स्थानीय चैटबॉट | 1,000 प्रशिक्षित प्रश्नों का डेटासेट | फ़ॉलबैक नियम: <i>"इस प्रश्न का उचित उत्तर मेरे पास नहीं है।"</i>
+  </footer>
+
+  <script>
+    const chatBox = document.getElementById('chatBox');
+    const userInput = document.getElementById('userInput');
+
+    function appendMessage(sender, text, isFallback = false, reason = '') {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = sender === 'user' ? 'msg msg-user' : 'msg msg-bot';
+      
+      const senderDiv = document.createElement('div');
+      senderDiv.className = 'msg-sender';
+      
+      if (sender === 'user') {
+        senderDiv.textContent = 'आप';
+      } else {
+        senderDiv.innerHTML = `<span>गौरा पन्त 'शिवानी'</span><button class="voice-btn" onclick="speakText(this)">सुनिए 🔊</button>`;
+      }
+      msgDiv.appendChild(senderDiv);
+
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'msg-content';
+      contentDiv.textContent = text;
+      msgDiv.appendChild(contentDiv);
+
+      if (isFallback) {
+        const fbBadge = document.createElement('div');
+        fbBadge.className = 'fallback-notification';
+        fbBadge.innerHTML = '⚠️ फ़ॉलबैक अधिसूचित: ' + (reason || 'सुरक्षा नियम सक्रिय');
+        msgDiv.appendChild(fbBadge);
+      }
+
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    let backendUrl = localStorage.getItem('shivani_backend_url') || (window.location.hostname.includes('github.io') ? 'https://shivani-qa-chatbot.onrender.com' : '');
+
+    function updateBackendBadge() {
+      const lbl = document.getElementById('serverLabel');
+      if (lbl) {
+        if (backendUrl) {
+          const shortUrl = backendUrl.replace(/^https?:\/\//, '').split('/')[0];
+          lbl.textContent = 'बैकएंड: ' + shortUrl;
+        } else {
+          lbl.textContent = 'लोकल / होस्टेड सर्वर';
+        }
+      }
+    }
+    updateBackendBadge();
+
+    function configureBackend() {
+      const current = backendUrl || (window.location.origin);
+      const input = prompt("अपना Render बैकएंड URL दर्ज करें (उदा: https://shivani-qa-chatbot.onrender.com):", current);
+      if (input !== null) {
+        backendUrl = input.trim().replace(/\/$/, '');
+        localStorage.setItem('shivani_backend_url', backendUrl);
+        updateBackendBadge();
+        alert('बैकएंड URL अपडेट हो गया: ' + (backendUrl || 'Default Local'));
+      }
+    }
+
+    async function sendQuestion() {
+      const q = userInput.value.trim();
+      if (!q) return;
+
+      appendMessage('user', q);
+      userInput.value = '';
+      userInput.focus();
+
+      const apiUrl = (backendUrl ? backendUrl : '') + '/api/ask';
+      try {
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q })
+        });
+        const data = await response.json();
+        appendMessage('bot', data.response, data.is_fallback, data.reason);
+      } catch (err) {
+        appendMessage('bot', 'त्रुटि: सर्वर (' + apiUrl + ') से संपर्क नहीं हो सका। कृपया सुनिश्चित करें कि Render बैकएंड सक्रिय है।');
+      }
+    }
+
+    function sendQuick(text) {
+      userInput.value = text;
+      sendQuestion();
+    }
+
+    function speakText(btn) {
+      if (!('speechSynthesis' in window)) {
+        alert('आपके ब्राउज़र में आवाज़ (Speech) का समर्थन उपलब्ध नहीं है।');
+        return;
+      }
+      const msgContent = btn.closest('.msg').querySelector('.msg-content').textContent;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(msgContent);
+      utterance.lang = 'hi-IN';
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
