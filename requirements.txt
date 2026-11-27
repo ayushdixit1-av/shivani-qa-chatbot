@@ -1,0 +1,3 @@
+# Gaura Pant 'Shivani' Q&A Engine
+# Standard library only (http.server, json, socketserver, urllib, re, os, sys)
+# No external pip dependencies required.
