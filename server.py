@@ -420,8 +420,14 @@ class MasterAudienceKnowledgeEngine:
             "lati": ["लाटी", "प्रभात", "lati"],
             "laati": ["लाटी", "प्रभात", "lati"],
             "aparadhini": ["अपराधिनी", "जेल", "कैदी", "चम्पा", "aparadhini"],
+            "apradhini": ["अपराधिनी", "जेल", "कैदी", "चम्पा", "aparadhini"],
+            "apradhani": ["अपराधिनी", "जेल", "कैदी", "चम्पा", "aparadhini"],
+            "aparadhani": ["अपराधिनी", "जेल", "कैदी", "चम्पा", "aparadhini"],
+            "aparadhni": ["अपराधिनी", "जेल", "कैदी", "चम्पा", "aparadhini"],
+            "apradhni": ["अपराधिनी", "जेल", "कैदी", "चम्पा", "aparadhini"],
             "jail": ["अपराधिनी", "जेल", "aparadhini"],
             "bhairavi": ["भैरवी", "तांत्रिक", "bhairavi"],
+            "bhairvi": ["भैरवी", "तांत्रिक", "bhairavi"],
             "padma": ["पद्मश्री", "awards_demise"],
             "padmashri": ["पद्मश्री", "awards_demise"],
             "award": ["पद्मश्री", "सम्मान", "awards_demise"],
@@ -597,31 +603,45 @@ class MasterAudienceKnowledgeEngine:
 
         # Registry of all individual books for Combination and Deep Single-Book Detection:
         BOOK_COMBOS = {
-            "krishnakali": ("कृष्णकली", [" krishnakali ", "कृष्णकली"]),
-            "chaudah_phere": ("चौदह फेरे", [" chaudah phere ", " choudah phere ", " chaudah ", "चौदह फेरे"]),
-            "bhairavi": ("भैरवी", [" bhairavi ", "भैरवी"]),
-            "lati": ("लाटी", [" lati ", " laati ", "लाटी"]),
-            "aparadhini": ("अपराधिनी", [" aparadhini ", "अपराधिनी"]),
-            "amader_shantiniketan": ("आमादेर शान्तिनिकेतन", [" amader shantiniketan ", "आमादेर शान्तिनिकेतन"]),
-            "poothonvali": ("पूंतोंवाली", [" poothonvali ", " poonthonvali ", "पूंतोंवाली"]),
-            "kainja": ("कैंजा", [" kainja ", "कैंजा"]),
-            "kalindi": ("कालिंदी", [" kalindi ", "कालिंदी"]),
-            "vishkanya": ("विषकन्या", [" vishkanya ", "विषकन्या"]),
-            "charaiveti": ("चरैवेति", [" charaiveti ", " charaiweti ", "चरैवेति"]),
-            "yatrik": ("यात्रिक", [" yatrik ", "यात्रिक"]),
-            "smriti_kalash": ("स्मृति कलश", [" smriti kalash ", "स्मृति कलश"]),
-            "sunahu_taat": ("सुनहु तात यह अमर कहानी", [" sunahu taat ", "सुनहु तात"]),
-            "surangama": ("सुरंगमा", [" surangama ", "सुरंगमा"]),
-            "manik_novel": ("माणिक", [" manik upanyas ", " novel manik ", "माणिक उपन्यास"]),
-            "rati_vilap": ("रति विलाप", [" rati vilap ", "रति विलाप"]),
-            "shamshan_champa": ("शमशान चम्पा", [" shamshan champa ", "शमशान चम्पा"]),
-            "kariye_chhima": ("करिये छिमा", [" kariye chhima ", "करिये छिमा"])
+            "krishnakali": ("कृष्णकली", ["krishnakali", "krishnkali", "krishna kali", "krishnakalee", "कृष्णकली"]),
+            "chaudah_phere": ("चौदह फेरे", ["chaudah phere", "choudah phere", "chauda phere", "chouda phere", "chaudah", "choudah", "chauda", "chouda", "14 phere", "चौदह फेरे", "चौदहफेरे"]),
+            "bhairavi": ("भैरवी", ["bhairavi", "bhairawi", "bhairvi", "bhairvee", "भैरवी"]),
+            "lati": ("लाटी", ["lati", "laati", "latee", "लाटी"]),
+            "aparadhini": ("अपराधिनी", ["aparadhini", "apradhini", "aparadhni", "apradhni", "aparadhani", "apradhani", "अपराधिनी", "अपराधिनि"]),
+            "amader_shantiniketan": ("आमादेर शान्तिनिकेतन", ["amader shantiniketan", "amader santiniketan", "amader", "aamader shantiniketan", "aamader", "आमादेर शान्तिनिकेतन", "आमादेर"]),
+            "poothonvali": ("पूंतोंवाली", ["poothonvali", "poonthonvali", "puthonwali", "punthonwali", "puthonvali", "poothonwali", "poontonwali", "पूंतोंवाली", "पूतोंवाली"]),
+            "kainja": ("कैंजा", ["kainja", "kenja", "kainza", "kinja", "कैंजा"]),
+            "kalindi": ("कालिंदी", ["kalindi", "kaalindi", "कालिंदी"]),
+            "vishkanya": ("विषकन्या", ["vishkanya", "vish kanya", "wishkanya", "viskanya", "विषकन्या"]),
+            "charaiveti": ("चरैवेति", ["charaiveti", "charaiweti", "charaveti", "charaivaiti", "चरैवेति"]),
+            "yatrik": ("यात्रिक", ["yatrik", "yatriq", "yaatrik", "यात्रिक"]),
+            "smriti_kalash": ("स्मृति कलश", ["smriti kalash", "smritikalash", "स्मृति कलश", "स्मृतिकलश"]),
+            "sunahu_taat": ("सुनहु तात यह अमर कहानी", ["sunahu taat", "sunhu taat", "sunahu tat", "sunhu tat", "सुनहु तात"]),
+            "surangama": ("सुरंगमा", ["surangama", "surangma", "surangamaa", "सुरंगमा"]),
+            "manik_novel": ("माणिक", ["manik upanyas", "novel manik", "manik novel", "manik book", "manik pustak", "माणिक उपन्यास", "माणिक"]),
+            "rati_vilap": ("रति विलाप", ["rati vilap", "rativilap", "रति विलाप", "रतिविलाप"]),
+            "shamshan_champa": ("शमशान चम्पा", ["shamshan champa", "shamsan champa", "samshan champa", "shamshan-champa", "शमशान चम्पा", "श्मशान चम्पा"]),
+            "kariye_chhima": ("करिये छिमा", ["kariye chhima", "kariye chima", "kariye kshama", "kariyechima", "करिये छिमा", "करिए छिमा"]),
+            "atithi": ("अतिथि", ["atithi", "atithi novel", "atithi upanyas", "अतिथि"]),
+            "mayapuri": ("मायापुरी", ["mayapuri", "mayapuri novel", "मायापुरी"])
         }
 
         matched_books = []
         for b_key, (b_title, patterns) in BOOK_COMBOS.items():
-            if any(p in clean_q for p in patterns):
-                matched_books.append((b_key, b_title))
+            for p in patterns:
+                p_clean = p.strip()
+                if any(ord(c) > 127 for c in p_clean):
+                    if p_clean in clean_q:
+                        matched_books.append((b_key, b_title))
+                        break
+                elif " " in p_clean:
+                    if f" {p_clean} " in clean_q or p_clean in clean_q:
+                        matched_books.append((b_key, b_title))
+                        break
+                else:
+                    if p_clean in words or f" {p_clean} " in clean_q:
+                        matched_books.append((b_key, b_title))
+                        break
 
         # If TWO OR MORE books are mentioned together in the query (Combinations):
         if len(matched_books) >= 2:
@@ -636,6 +656,12 @@ class MasterAudienceKnowledgeEngine:
         # If exactly ONE book is mentioned alone (Deep individual dive):
         if len(matched_books) == 1:
             b_key, _ = matched_books[0]
+            is_char_query = any(k in clean_q for k in ["character", "characters", "charter", "charters", "patra", "kirdar", "नायक", "नायिका", "पात्र", "किरदार"])
+            char_node = f"character_{b_key}_all"
+            if b_key == "lati":
+                char_node = "character_lati_prabhat"
+            if is_char_query and char_node in self.node_map:
+                return self.node_map[char_node]
             if b_key in self.node_map:
                 return self.node_map[b_key]
 
@@ -649,7 +675,7 @@ class MasterAudienceKnowledgeEngine:
         if any(tok in clean_q for tok in [" anandi ", " ahilya ", " chaudah phere ", " choudah phere ", "आनंदी", "अहिल्या", "चौदह फेरे"]):
             return self.node_map["character_chaudah_phere_all"]
 
-        if any(tok in clean_q for tok in [" champa ", " mangala ", " ramkali ", " aparadhini ", "चम्पा", "मंगला", "रामकली", "अपराधिनी"]):
+        if any(tok in clean_q for tok in [" champa ", " mangala ", " ramkali ", " aparadhini ", " apradhini ", "चम्पा", "मंगला", "रामकली", "अपराधिनी"]):
             return self.node_map["character_aparadhini_all"]
 
         # High priority multi-token intent matching:
